@@ -1,0 +1,112 @@
+================================================================
+  GRIDGUARD PEST CONTROL — HOW TO ADD A NEW BLOG POST
+================================================================
+
+Add a new blog every week in under 5 minutes — no coding needed.
+Just edit one file and save. Done.
+
+----------------------------------------------------------------
+  THE FILE TO EDIT:
+----------------------------------------------------------------
+  data/blogs-data.js
+  (open with Notepad, VS Code, or any text editor)
+
+----------------------------------------------------------------
+  STEP-BY-STEP:
+----------------------------------------------------------------
+
+STEP 1: Open  data/blogs-data.js
+
+STEP 2: Find this line near the top:
+        const BLOGS = [
+
+STEP 3: Paste your new blog object RIGHT AFTER that line.
+        Copy this template and fill it in:
+
+  {
+    id: 4,
+    slug: "your-blog-slug-here",
+    title: "Your Blog Title Here",
+    date: "April 10, 2026",
+    dateISO: "2026-04-10",
+    category: "Termites",
+    categoryColor: "#ff2d6e",
+    author: "Your Name",
+    authorRole: "Pest Specialist",
+    excerpt: "A short 1-2 sentence summary shown on the blog listing page.",
+    image: "https://images.unsplash.com/photo-XXXXXXXXXX?w=800&q=80",
+    imageAlt: "Describe the image",
+    readTime: "5 min read",
+    content: `
+      <p>Your first paragraph goes here.</p>
+      <h2>A Section Heading</h2>
+      <p>More content. Use HTML tags for formatting.</p>
+    `
+  },
+
+STEP 4: Save the file.
+
+STEP 5: Open blog.html in a browser — your post appears at the top!
+
+----------------------------------------------------------------
+  FIELD GUIDE:
+----------------------------------------------------------------
+
+id            → Unique number. If last blog is id:3, use id:4 next time.
+
+slug          → The URL slug. Lowercase letters and hyphens only.
+                Example: "how-to-spot-bedbugs"
+                No spaces. No special characters.
+
+date          → Reader-friendly date: "April 10, 2026"
+
+dateISO       → Machine date: "2026-04-10" (YYYY-MM-DD)
+                Used for sorting newest-first.
+
+category      → Short label. Use: Termites / Rodents / Cockroaches /
+                Mosquitoes / Ants / Bed Bugs / Prevention / General
+
+categoryColor → Color for the badge. Choose one:
+                Cyan   #00ffcc  (general, prevention topics)
+                Pink   #ff2d6e  (termites, urgent topics)
+                Purple #9b5fff  (rodents)
+                Yellow #ffe135  (mosquitoes, outdoor topics)
+
+author        → Author full name.
+
+authorRole    → Job title shown under the name.
+
+excerpt       → 1-2 sentences shown on the blog listing card.
+
+image         → A public URL to an image. Recommended source:
+                1. Go to unsplash.com
+                2. Search your topic (e.g. "cockroach", "home")
+                3. Click a photo → right-click → Copy Image Address
+                4. Paste the URL, add  ?w=800&q=80  at the end
+
+imageAlt      → Plain text description of the image (for accessibility).
+
+readTime      → Estimated read time: "5 min read"
+
+content       → The full article body in HTML. Must be inside backticks.
+                Use these tags:
+                <p>text</p>               paragraph
+                <h2>Heading</h2>          section heading
+                <strong>bold</strong>     bold text
+                <ul><li>item</li></ul>    bullet list
+
+----------------------------------------------------------------
+  IMPORTANT RULES:
+----------------------------------------------------------------
+
+  ✓ Always add NEW blogs at the TOP of the array (inside const BLOGS = [)
+  ✓ Each id must be unique — count up each time (4, 5, 6, 7...)
+  ✓ End each blog object with a comma ","
+  ✓ Content must be inside backtick characters ` ` (not quotes)
+  ✓ Do NOT delete the 3 starter blogs
+  ✓ Keep titles factual and clear — no misleading claims
+
+----------------------------------------------------------------
+  QUESTIONS?
+  Email: support@gridguard.site | Phone: (888) 514-7240
+================================================================

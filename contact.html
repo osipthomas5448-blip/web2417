@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact GridGuard Pest Control — Phoenix, AZ</title>
+  <meta name="description" content="Contact GridGuard Pest Control in Phoenix, AZ. Call (706) 201-0750 for same-day pest control service or use our form to schedule a free inspection.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-layout{padding:64px 24px 80px;position:relative;z-index:1}
+    .contact-layout-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start}
+
+    /* Info column */
+    .contact-info-col{}
+    .contact-cards{display:flex;flex-direction:column;gap:16px;margin-bottom:36px;margin-top:40px}
+    .contact-card{padding:24px 22px;display:flex;gap:16px;align-items:flex-start;border-radius:var(--radius-md)}
+    .cc-icon{width:46px;height:46px;background:rgba(0,255,204,0.07);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;color:var(--neon)}
+    .cc-body h4{font-size:0.82rem;font-weight:800;color:var(--neon);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:4px}
+    .cc-body p,.cc-body a{font-size:0.87rem;color:var(--text-2);line-height:1.65;text-decoration:none;transition:var(--tr)}
+    .cc-body a:hover{color:var(--neon)}
+
+    .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px}
+    .hours-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:0.83rem}
+    .hours-day{color:var(--text-2);font-family:var(--mono)}
+    .hours-time{color:var(--text-1);font-weight:700;font-size:0.8rem}
+    .hours-row.emerg{border-bottom:none;margin-top:4px}
+    .hours-row.emerg .hours-day{color:var(--pink);font-weight:800}
+    .hours-row.emerg .hours-time{color:var(--pink)}
+
+    /* Form column */
+    .contact-form-col{}
+    .contact-form-box{padding:40px 36px;border-radius:var(--radius-md);position:relative}
+    .contact-form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon),var(--pink));border-radius:var(--radius-md) var(--radius-md) 0 0}
+    .contact-form-box h2{font-size:1.4rem;font-weight:900;color:var(--text-1);margin-bottom:6px}
+    .contact-form-box p{font-size:0.87rem;color:var(--text-2);margin-bottom:28px;line-height:1.7}
+    .cf{display:flex;flex-direction:column;gap:16px}
+    .cf .form-group{display:flex;flex-direction:column;gap:6px}
+    .cf label{font-size:0.77rem;font-weight:700;color:var(--text-2);letter-spacing:0.8px;font-family:var(--mono)}
+    .cf input,.cf select,.cf textarea{padding:12px 16px;background:var(--bg-3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-1);font-family:var(--font);font-size:0.9rem;outline:none;transition:var(--tr);width:100%}
+    .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,255,204,0.09)}
+    .cf input::placeholder,.cf textarea::placeholder{color:var(--text-3)}
+    .cf select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300ffcc' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+    .cf select option{background:var(--bg-2);color:var(--text-1)}
+    .cf textarea{resize:vertical;min-height:120px}
+    .cf .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .cf .consent-row{display:flex;gap:10px;align-items:flex-start;margin-top:4px}
+    .cf .consent-row input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--neon)}
+    .cf .consent-row label{font-size:0.78rem;color:var(--text-2);line-height:1.6;font-family:var(--font)}
+    .cf .consent-row a{color:var(--neon);text-decoration:underline}
+    .cf .btn-primary{width:100%;justify-content:center;font-size:0.92rem;padding:15px}
+    .contact-success{display:none;text-align:center;padding:40px 20px}
+    .contact-success .success-icon{font-size:3rem;display:block;margin-bottom:16px}
+    .contact-success h3{font-size:1.4rem;font-weight:900;color:var(--text-1);margin-bottom:10px}
+    .contact-success p{font-size:0.9rem;color:var(--text-2)}
+
+    .emergency-box{margin-top:32px;padding:24px;border:1px solid var(--border-pink);background:rgba(255,45,110,0.05);border-radius:var(--radius-md)}
+    .emergency-box h4{font-size:0.78rem;font-weight:800;color:var(--pink);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:8px}
+    .emergency-box p{font-size:0.85rem;color:var(--text-2);line-height:1.7;margin-bottom:14px}
+    .emergency-box a{display:inline-flex;align-items:center;gap:8px;color:var(--pink);font-weight:800;font-size:1rem;text-decoration:none;border-bottom:1px solid rgba(255,45,110,0.4)}
+
+    .map-section{padding:0 24px 80px;position:relative;z-index:1}
+    .map-section-inner{max-width:1200px;margin:0 auto}
+    .map-placeholder{height:320px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-3)}
+    .map-placeholder .mp-icon{font-size:2.4rem}
+    .map-placeholder p{font-size:0.9rem;font-family:var(--mono);letter-spacing:1px}
+    .map-placeholder address{font-size:0.84rem;color:var(--text-2);font-style:normal;text-align:center}
+
+    @media(max-width:920px){
+      .contact-layout-inner{grid-template-columns:1fr}
+      .cf .form-row{grid-template-columns:1fr}
+      .contact-form-box{padding:28px 22px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="emergency-strip">24/7 Pest Emergency? Call Now: <a href="tel:7062010750">(706) 201-0750</a></div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">GG</div>
+      <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      
+      <button class="btn-primary" data-popup>Free Inspection</button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileClose">&times;</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  <button class="btn-primary" data-popup>Free Inspection</button>
+</div>
+
+<section class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><span>Contact</span></div>
+  <div class="label">Get in Touch</div>
+  <h1 class="section-title">Contact <span>GridGuard</span></h1>
+  <p class="section-sub">Same-day appointments available across Phoenix, Scottsdale, Tempe, Chandler, Gilbert, and the greater Maricopa County area.</p>
+</section>
+
+<section class="contact-layout">
+  <div class="contact-layout-inner">
+
+    <div class="contact-info-col">
+      <div class="label">Where to Find Us</div>
+      <h2 class="section-title">We're Here to <span>Help</span></h2>
+      <p class="section-sub">Whether you've spotted a pest or just want a professional evaluation, our team is ready to respond quickly and effectively.</p>
+
+      <div class="contact-cards">
+        <div class="contact-card card">
+          <div class="cc-icon">&#x1F4CD;</div>
+          <div class="cc-body">
+            <h4>Office Address</h4>
+            <p>Watkinsville, GA 30677</p>
+          </div>
+        </div>
+        <div class="contact-card card">
+          <div class="cc-icon">&#x1F4DE;</div>
+          <div class="cc-body">
+            <h4>Phone</h4>
+            <a href="tel:7062010750">(706) 201-0750</a>
+            <p style="margin-top:4px">24/7 emergency line available</p>
+          </div>
+        </div>
+        <div class="contact-card card">
+          <div class="cc-icon">&#x2709;</div>
+          <div class="cc-body">
+            <h4>Email</h4>
+            <a href="mailto:info@gridguard.site">info@gridguardpestcontrol.site</a>
+            <p style="margin-top:4px">We respond within 1 business hour</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="label">Service Hours</div>
+      <div class="hours-grid">
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">7:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">7:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">7:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">7:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">7:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00 AM – 5:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+        <div class="hours-row emerg"><span class="hours-day">Emergency Line</span><span class="hours-time">24 / 7</span></div>
+      </div>
+
+      <div class="emergency-box">
+        <h4>&#x26A1; Pest Emergency?</h4>
+        <p>Scorpion sting, active rodent infestation, or a sudden wasp nest? Our emergency line is staffed around the clock.</p>
+        <a href="tel:7062010750">&#x1F4DE; (706) 201-0750</a>
+      </div>
+    </div>
+
+    <div class="contact-form-col">
+      <div class="contact-form-box card" id="contactFormWrap">
+        <div class="label" style="margin-bottom:12px">Send a Message</div>
+        <h2>Request a <span style="color:var(--neon);text-shadow:0 0 22px rgba(0,255,204,0.4)">Free Inspection</span></h2>
+        <p>Fill out the form and a certified GridGuard technician will follow up within 2 hours during business hours.</p>
+        <form class="cf" id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" placeholder="John Smith" required></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" name="phone" placeholder="(480) 000-0000" required></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+          <div class="form-group"><label>Service Needed</label>
+            <select name="service">
+              <option value="">Select a service...</option>
+              <option>Termite Inspection</option>
+              <option>Rodent Control</option>
+              <option>Cockroach Treatment</option>
+              <option>Scorpion Control</option>
+              <option>Ant Control</option>
+              <option>Bed Bug Treatment</option>
+              <option>General Pest Inspection</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Property Address (Optional)</label><input type="text" name="address" placeholder="123 Main St, Phoenix, AZ 85001"></div>
+          <div class="form-group"><label>Message *</label><textarea name="message" placeholder="Describe what you're seeing — type of pest, location in home, how long the problem has been occurring..." required></textarea></div>
+          <div class="consent-row">
+            <input type="checkbox" id="cconsent" name="consent" required>
+            <label for="cconsent">I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-conditions.html" target="_blank">Terms &amp; Conditions</a>. By submitting this form I consent to being contacted by GridGuard Pest Control. *</label>
+          </div>
+          <button type="submit" class="btn-primary">Send Message &rarr;</button>
+        </form>
+      </div>
+      <div class="contact-success" id="contactSuccess">
+        <span class="success-icon">&#x2705;</span>
+        <h3>Message Received!</h3>
+        <p>A certified GridGuard technician will contact you within 2 hours during business hours. For emergencies, call <a href="tel:7062010750" style="color:var(--neon)">(706) 201-0750</a> directly.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="map-section-inner">
+    <div class="map-placeholder card">
+      <div class="mp-icon">&#x1F5FA;</div>
+      <p>// PHOENIX METRO SERVICE AREA //</p>
+      <address>Watkinsville, GA 30677<br>Serving all of Maricopa and Pinal Counties</address>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-logo nav-logo">
+        <div class="nav-logo-icon">GG</div>
+        <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+      </a>
+      <p>Phoenix's precision pest control specialists. Science-backed, family-safe treatments with a 100% satisfaction guarantee since 2013.</p>
+      <div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">X</a><a href="#" class="social-btn">Y</a></div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms-conditions.html">Terms &amp; Conditions</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-item"><div class="contact-icon">&#x1F4CD;</div><div class="contact-info">Watkinsville, GA 30677</div></div>
+      <div class="contact-item"><div class="contact-icon">&#x1F4DE;</div><div class="contact-info"><a href="tel:7062010750">(706) 201-0750</a></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x2709;</div><div class="contact-info"><a href="mailto:info@gridguard.site">info@gridguardpestcontrol.site</a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GridGuard Pest Control. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="leadPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <div id="formContent">
+      <div class="popup-badge">&#x26A1; FREE &mdash; NO OBLIGATION</div>
+      <h2 class="popup-title">Schedule Your <span>Free Inspection</span></h2>
+      <p class="popup-sub">A certified technician will contact you within 2 hours.</p>
+      <form class="popup-form" id="leadForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" placeholder="John Smith" required></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="(480) 000-0000" required></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+        <div class="form-group"><label>Service Needed</label>
+          <select name="service"><option value="">Select a service...</option><option>Termite Inspection</option><option>Rodent Control</option><option>Cockroach Treatment</option><option>Scorpion Control</option><option>General Inspection</option></select>
+        </div>
+        <div class="form-group"><label>Message (Optional)</label><textarea name="message" placeholder="Describe what you are seeing..."></textarea></div>
+        <div class="consent-row">
+          <input type="checkbox" id="fconsent" name="consent" required>
+          <label for="fconsent">I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-conditions.html" target="_blank">Terms &amp; Conditions</a>. *</label>
+        </div>
+        <button type="submit" class="btn-primary">Schedule My Free Inspection &rarr;</button>
+      </form>
+    </div>
+    <div class="form-success" id="formSuccess"><span class="success-icon">&#x2705;</span><h3>Inspection Requested!</h3><p>A certified GridGuard technician will call you within 2 hours.</p></div>
+  </div>
+</div>
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-inner">
+    <p class="cookie-text">We use cookies to enhance your experience. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions"><button class="btn-ca" id="cookieAccept">Accept</button><button class="btn-cd" id="cookieDecline">Decline</button></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

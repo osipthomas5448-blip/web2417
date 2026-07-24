@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About GridGuard Pest Control — Phoenix, AZ</title>
+  <meta name="description" content="Learn about GridGuard Pest Control — Phoenix's precision pest defense specialists since 2013. Our mission, values, and commitment to family-safe pest elimination.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .mission{padding:80px 24px;position:relative;z-index:1}
+    .mission-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .mission-img{position:relative}
+    .mission-img img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius-md);border:1px solid var(--border);display:block}
+    .mission-img::after{content:'';position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--border);border-radius:var(--radius-md);z-index:-1}
+    .mission-content .section-sub{margin-bottom:32px}
+    .mission-points{display:flex;flex-direction:column;gap:20px}
+    .mp{display:flex;gap:14px;align-items:flex-start}
+    .mp-icon{width:36px;height:36px;background:rgba(0,255,204,0.07);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;font-family:var(--mono);color:var(--neon)}
+    .mp-body h4{font-size:0.9rem;font-weight:800;color:var(--text-1);margin-bottom:4px;letter-spacing:0.3px}
+    .mp-body p{font-size:0.84rem;color:var(--text-2);line-height:1.68}
+
+    .about-stats{padding:48px 24px;position:relative;z-index:1}
+    .about-stats-inner{max-width:1200px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-s);border-radius:var(--radius-md);padding:52px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;box-shadow:var(--glow)}
+    .about-stats-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon),var(--pink),var(--neon));border-radius:var(--radius-md) var(--radius-md) 0 0}
+    .as-item{text-align:center}
+    .as-num{font-size:2.4rem;font-weight:900;color:var(--neon);font-family:var(--mono);display:block;margin-bottom:6px;text-shadow:0 0 22px rgba(0,255,204,0.45)}
+    .as-lbl{font-size:0.8rem;color:var(--text-2);font-family:var(--mono);line-height:1.5}
+
+    .values{padding:80px 24px;position:relative;z-index:1}
+    .values-inner{max-width:1200px;margin:0 auto}
+    .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+    .val-card{padding:30px 24px;text-align:center}
+    .val-icon{width:60px;height:60px;background:rgba(0,255,204,0.07);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 16px;transition:var(--tr)}
+    .val-card:hover .val-icon{border-color:var(--border-s);box-shadow:var(--glow)}
+    .val-card h3{font-size:0.92rem;font-weight:800;color:var(--text-1);margin-bottom:10px;letter-spacing:0.5px;font-family:var(--mono);text-transform:uppercase;font-size:0.78rem;color:var(--neon)}
+    .val-card p{font-size:0.83rem;color:var(--text-2);line-height:1.7}
+
+    .story{padding:80px 24px;position:relative;z-index:1}
+    .story-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .story-content .section-sub{margin-bottom:18px}
+    .story-content p{font-size:0.9rem;color:var(--text-2);line-height:1.8;margin-bottom:18px}
+    .story-img img{width:100%;height:480px;object-fit:cover;border-radius:var(--radius-md);border:1px solid var(--border);display:block}
+
+    .certs{padding:64px 24px;position:relative;z-index:1}
+    .certs-inner{max-width:1200px;margin:0 auto}
+    .certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+    .cert-card{padding:26px 22px;text-align:center}
+    .cert-icon{font-size:1.8rem;display:block;margin-bottom:12px}
+    .cert-card h4{font-size:0.78rem;font-weight:800;color:var(--neon);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:8px}
+    .cert-card p{font-size:0.81rem;color:var(--text-2);line-height:1.65}
+
+    @media(max-width:900px){
+      .mission-inner,.story-inner{grid-template-columns:1fr}
+      .values-grid,.certs-grid{grid-template-columns:1fr 1fr}
+      .about-stats-inner{grid-template-columns:1fr 1fr;gap:24px}
+    }
+    @media(max-width:560px){
+      .values-grid,.certs-grid{grid-template-columns:1fr}
+      .about-stats-inner{grid-template-columns:1fr 1fr;padding:28px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="emergency-strip">24/7 Pest Emergency? Call Now: <a href="tel:7062010750">(706) 201-0750</a></div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">GG</div>
+      <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      
+      <button class="btn-primary" data-popup>Free Inspection</button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileClose">&times;</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  <button class="btn-primary" data-popup>Free Inspection</button>
+</div>
+
+<section class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><span>About</span></div>
+  <div class="label">Our Story</div>
+  <h1 class="section-title">Protecting Phoenix Properties <span>Since 2013</span></h1>
+  <p class="section-sub">GridGuard was built on a simple principle: precision pest control delivered with honesty, science, and a guarantee that actually means something.</p>
+</section>
+
+<section class="mission">
+  <div class="mission-inner">
+    <div class="mission-img">
+      <img src="https://images.unsplash.com/photo-1697028882402-8952a8246bcb?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="GridGuard pest control professional at work">
+    </div>
+    <div class="mission-content">
+      <div class="label">Mission</div>
+      <h2 class="section-title">More Than Pest <span>Removal</span></h2>
+      <p class="section-sub">We protect what matters most to you — your family's health, your property's value, and your peace of mind.</p>
+      <div class="mission-points">
+        <div class="mp">
+          <div class="mp-icon">&#x1F9EA;</div>
+          <div class="mp-body">
+            <h4>Science-Backed Methods</h4>
+            <p>Every treatment we use is grounded in current entomological research and EPA-registered products — nothing experimental, nothing harmful.</p>
+          </div>
+        </div>
+        <div class="mp">
+          <div class="mp-icon">&#x1F4AA;</div>
+          <div class="mp-body">
+            <h4>Guaranteed Results</h4>
+            <p>We back every service with a 100% satisfaction guarantee. If targeted pests return, so do we — at zero additional cost.</p>
+          </div>
+        </div>
+        <div class="mp">
+          <div class="mp-icon">&#x1F331;</div>
+          <div class="mp-body">
+            <h4>Eco-Conscious Approach</h4>
+            <p>We apply targeted, precision treatments that eliminate pests while protecting your family, pets, and the Arizona desert ecosystem.</p>
+          </div>
+        </div>
+        <div class="mp">
+          <div class="mp-icon">&#x1F4AC;</div>
+          <div class="mp-body">
+            <h4>Clear Communication</h4>
+            <p>We explain every step in plain language. No jargon. No upselling. No surprise charges. Just honest, direct service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-stats">
+  <div class="about-stats-inner">
+    <div class="as-item"><span class="as-num">13+</span><span class="as-lbl">Years Protecting<br>Arizona Homes</span></div>
+    <div class="as-item"><span class="as-num">9,800+</span><span class="as-lbl">Properties<br>Treated</span></div>
+    <div class="as-item"><span class="as-num">99.1%</span><span class="as-lbl">Satisfaction<br>Rate</span></div>
+    <div class="as-item"><span class="as-num">100%</span><span class="as-lbl">EPA-Registered<br>Products</span></div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="values-inner">
+    <div class="text-center">
+      <div class="label">What We Stand For</div>
+      <h2 class="section-title">Core <span>Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="val-card card">
+        <div class="val-icon">&#x1F6E1;</div>
+        <h3>Safety First</h3>
+        <p>Every product and method we use is selected with your family's safety as the non-negotiable top priority. We never cut corners.</p>
+      </div>
+      <div class="val-card card">
+        <div class="val-icon">&#x1F91D;</div>
+        <h3>Integrity</h3>
+        <p>We quote fairly, deliver what we promise, and never recommend services you do not genuinely need.</p>
+      </div>
+      <div class="val-card card">
+        <div class="val-icon">&#x1F3AF;</div>
+        <h3>Precision</h3>
+        <p>We identify root causes and treat them — not just symptoms. Targeted treatments mean better results with less chemical exposure.</p>
+      </div>
+      <div class="val-card card">
+        <div class="val-icon">&#x1F4C8;</div>
+        <h3>Results</h3>
+        <p>We measure our success by yours. If pests are not gone, we are not finished. Our guarantee backs every single job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-inner">
+    <div class="story-content">
+      <div class="label">How We Started</div>
+      <h2 class="section-title">Built From a <span>Real Problem</span></h2>
+      <p>GridGuard was founded in 2013 by Carlos Mendez, a licensed entomologist who spent six years working for national pest control chains and grew frustrated watching homeowners get overcharged for substandard treatments.</p>
+      <p>After watching a customer pay three different companies over two years for a recurring termite problem that was never properly resolved, Carlos decided to build the company he wished existed: one defined by precision, honesty, and results that actually lasted.</p>
+      <p>Starting with a single truck and a reputation built entirely on word-of-mouth, GridGuard has grown to become one of the most trusted pest control providers in the greater Phoenix metro area. We now protect thousands of properties across Maricopa and Pinal counties.</p>
+      <p>What has never changed: every treatment we deliver is backed by the same guarantee Carlos made on his very first job. If you are not satisfied, we make it right. No exceptions.</p>
+      <button class="btn-primary" data-popup style="margin-top:8px">Get Free Inspection</button>
+    </div>
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Arizona residential neighborhood protected by GridGuard">
+    </div>
+  </div>
+</section>
+
+<section class="certs">
+  <div class="certs-inner">
+    <div class="text-center">
+      <div class="label">Credentials</div>
+      <h2 class="section-title">Licensed, Certified <span>&amp; Insured</span></h2>
+      <p class="section-sub">Every GridGuard technician is fully licensed by the Arizona Office of Pest Management and trained to the highest industry standards.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card card">
+        <span class="cert-icon">&#x1F4DC;</span>
+        <h4>AZ OPM Licensed</h4>
+        <p>All technicians hold valid Arizona Office of Pest Management pest control licenses — verified annually.</p>
+      </div>
+      <div class="cert-card card">
+        <span class="cert-icon">&#x2705;</span>
+        <h4>EPA Registered</h4>
+        <p>We use only EPA-registered products — proven safe for your home, your family, and the environment.</p>
+      </div>
+      <div class="cert-card card">
+        <span class="cert-icon">&#x1F3E5;</span>
+        <h4>Fully Insured</h4>
+        <p>Comprehensive general liability and workers compensation insurance protects every job we perform.</p>
+      </div>
+      <div class="cert-card card">
+        <span class="cert-icon">&#x1F396;</span>
+        <h4>NPMA Member</h4>
+        <p>Proud member of the National Pest Management Association with access to the latest research and best practices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="label" style="margin-bottom:14px">Get Protected</div>
+    <h2>See the <span>GridGuard Difference</span></h2>
+    <p>Book your free property inspection and discover why thousands of Phoenix homeowners trust us with their most important asset.</p>
+    <div class="cta-banner-btns">
+      <button class="btn-primary" data-popup>Get Free Inspection</button>
+      <a href="contact.html" class="btn-ghost">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-logo nav-logo">
+        <div class="nav-logo-icon">GG</div>
+        <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+      </a>
+      <p>Phoenix's precision pest control specialists. Science-backed, family-safe treatments with a 100% satisfaction guarantee since 2013.</p>
+      <div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">X</a><a href="#" class="social-btn">Y</a></div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms-conditions.html">Terms &amp; Conditions</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-item"><div class="contact-icon">&#x1F4CD;</div><div class="contact-info">Watkinsville, GA 30677</div></div>
+      <div class="contact-item"><div class="contact-icon">&#x1F4DE;</div><div class="contact-info"><a href="tel:7062010750">(706) 201-0750</a></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x2709;</div><div class="contact-info"><a href="mailto:info@gridguard.site">info@gridguardpestcontrol.site</a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GridGuard Pest Control. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="leadPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <div id="formContent">
+      <div class="popup-badge">&#x26A1; FREE &mdash; NO OBLIGATION</div>
+      <h2 class="popup-title">Schedule Your <span>Free Inspection</span></h2>
+      <p class="popup-sub">A certified technician will contact you within 2 hours.</p>
+      <form class="popup-form" id="leadForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" placeholder="John Smith" required></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="(480) 000-0000" required></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+        <div class="form-group"><label>Service Needed</label>
+          <select name="service"><option value="">Select a service...</option><option>Termite Inspection</option><option>Rodent Control</option><option>Cockroach Treatment</option><option>Scorpion Control</option><option>General Inspection</option></select>
+        </div>
+        <div class="form-group"><label>Message (Optional)</label><textarea name="message" placeholder="Describe what you are seeing..."></textarea></div>
+        <div class="consent-row">
+          <input type="checkbox" id="fconsent" name="consent" required>
+          <label for="fconsent">I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-conditions.html" target="_blank">Terms &amp; Conditions</a>. *</label>
+        </div>
+        <button type="submit" class="btn-primary">Schedule My Free Inspection &rarr;</button>
+      </form>
+    </div>
+    <div class="form-success" id="formSuccess"><span class="success-icon">&#x2705;</span><h3>Inspection Requested!</h3><p>A certified GridGuard technician will call you within 2 hours.</p></div>
+  </div>
+</div>
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-inner">
+    <p class="cookie-text">We use cookies to enhance your experience. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions"><button class="btn-ca" id="cookieAccept">Accept</button><button class="btn-cd" id="cookieDecline">Decline</button></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

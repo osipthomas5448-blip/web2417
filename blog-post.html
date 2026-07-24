@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Blog — GridGuard Pest Control</title>
+  <meta name="description" id="pageDesc" content="Expert pest control advice from the GridGuard team in Phoenix, AZ.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .post-hero{padding:72px 24px 52px;position:relative;z-index:1;text-align:center;max-width:900px;margin:0 auto}
+    .post-hero .cat-badge{margin-bottom:20px}
+    .post-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--text-1);line-height:1.1;margin-bottom:20px;letter-spacing:-0.5px}
+    .post-title span{color:var(--neon);text-shadow:0 0 28px rgba(0,255,204,0.5)}
+    .post-meta{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:0}
+    .meta-item{font-size:0.76rem;color:var(--text-3);font-family:var(--mono);display:flex;align-items:center;gap:5px}
+
+    .post-cover{max-width:1200px;margin:0 auto 0;padding:0 24px;position:relative;z-index:1}
+    .post-cover img{width:100%;height:480px;object-fit:cover;border-radius:var(--radius-md);border:1px solid var(--border);display:block;box-shadow:var(--shadow)}
+
+    .post-layout{max-width:1200px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:1fr 340px;gap:52px;position:relative;z-index:1;align-items:start}
+
+    /* Article body */
+    .post-body{font-size:0.97rem;color:var(--text-2);line-height:1.9}
+    .post-body h2{font-size:1.35rem;font-weight:800;color:var(--text-1);margin:36px 0 14px;letter-spacing:-0.3px;position:relative;padding-left:18px}
+    .post-body h2::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:100%;background:var(--neon);border-radius:2px;box-shadow:0 0 12px rgba(0,255,204,0.5)}
+    .post-body p{margin-bottom:18px}
+    .post-body ul,.post-body ol{padding-left:24px;margin-bottom:18px}
+    .post-body li{margin-bottom:8px}
+    .post-body strong{color:var(--text-1);font-weight:700}
+    .post-body em{color:var(--neon-dim)}
+    .post-body a{color:var(--neon);text-decoration:underline}
+
+    .post-author{margin-top:40px;padding:24px;display:flex;gap:16px;align-items:center;border-radius:var(--radius-md)}
+    .author-avatar{width:52px;height:52px;background:rgba(0,255,204,0.1);border:1px solid var(--border-s);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;font-family:var(--mono);color:var(--neon);font-weight:900}
+    .author-name{font-size:0.9rem;font-weight:800;color:var(--text-1);display:block;margin-bottom:2px}
+    .author-role{font-size:0.77rem;color:var(--neon);font-family:var(--mono);letter-spacing:0.5px}
+
+    /* Sidebar */
+    .post-sidebar{display:flex;flex-direction:column;gap:22px;position:sticky;top:90px}
+    .sidebar-widget{padding:26px;border-radius:var(--radius-md)}
+    .sidebar-widget h4{font-size:0.75rem;font-weight:800;color:var(--neon);letter-spacing:2px;text-transform:uppercase;font-family:var(--mono);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .sidebar-cta p{font-size:0.83rem;color:var(--text-2);line-height:1.7;margin-bottom:18px}
+    .sidebar-cta .btn-primary{width:100%;justify-content:center;margin-bottom:10px}
+    .sidebar-contact a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-2);font-size:0.83rem;padding:8px 0;border-bottom:1px solid var(--border);transition:var(--tr)}
+    .sidebar-contact a:last-child{border-bottom:none}
+    .sidebar-contact a:hover{color:var(--neon)}
+    .sidebar-contact .sc-icon{font-size:1rem;flex-shrink:0}
+    .related-post{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:var(--tr)}
+    .related-post:last-child{border-bottom:none}
+    .related-post:hover{padding-left:4px}
+    .related-post img{width:58px;height:46px;object-fit:cover;border-radius:var(--radius);flex-shrink:0;border:1px solid var(--border)}
+    .related-post-title{font-size:0.8rem;font-weight:700;color:var(--text-2);line-height:1.45;transition:var(--tr)}
+    .related-post:hover .related-post-title{color:var(--neon)}
+    .related-post-date{font-size:0.68rem;color:var(--text-3);font-family:var(--mono);margin-top:4px;display:block}
+
+    .cat-badge{display:inline-block;padding:5px 14px;border-radius:var(--radius);font-size:0.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-family:var(--mono)}
+
+    .not-found{text-align:center;padding:100px 24px;position:relative;z-index:1}
+    .not-found h2{color:var(--text-1);font-size:1.8rem;margin-bottom:12px}
+    .not-found p{color:var(--text-2);margin-bottom:28px}
+
+    @media(max-width:900px){
+      .post-layout{grid-template-columns:1fr}
+      .post-sidebar{position:static}
+      .post-cover img{height:280px}
+    }
+    @media(max-width:600px){
+      .post-hero{padding:52px 24px 36px}
+      .post-body h2{font-size:1.15rem}
+    }
+  </style>
+</head>
+<body>
+
+<div class="emergency-strip">24/7 Pest Emergency? Call Now: <a href="tel:7062010750">(706) 201-0750</a></div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">GG</div>
+      <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      
+      <button class="btn-primary" data-popup>Free Inspection</button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileClose">&times;</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  <button class="btn-primary" data-popup>Free Inspection</button>
+</div>
+
+<div id="postContainer"></div>
+
+<div class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="label" style="margin-bottom:14px">Protect Your Home</div>
+    <h2>Ready for a <span>Free Inspection?</span></h2>
+    <p>Same-day appointments available across Phoenix, Scottsdale, Tempe, and the entire Maricopa County area.</p>
+    <div class="cta-banner-btns">
+      <button class="btn-primary" data-popup>Get Free Inspection</button>
+      <a href="contact.html" class="btn-ghost">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-logo nav-logo">
+        <div class="nav-logo-icon">GG</div>
+        <div><span class="nav-logo-text">GridGuard</span><span class="nav-logo-sub">Pest Control</span></div>
+      </a>
+      <p>Phoenix's precision pest control specialists. Science-backed, family-safe treatments with a 100% satisfaction guarantee since 2013.</p>
+      <div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">X</a><a href="#" class="social-btn">Y</a></div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms-conditions.html">Terms &amp; Conditions</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-item"><div class="contact-icon">&#x1F4CD;</div><div class="contact-info">Watkinsville, GA 30677</div></div>
+      <div class="contact-item"><div class="contact-icon">&#x1F4DE;</div><div class="contact-info"><a href="tel:7062010750">(706) 201-0750</a></div></div>
+      <div class="contact-item"><div class="contact-icon">&#x2709;</div><div class="contact-info"><a href="mailto:info@gridguard.site">info@gridguardpestcontrol.site</a></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GridGuard Pest Control. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="leadPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <div id="formContent">
+      <div class="popup-badge">&#x26A1; FREE &mdash; NO OBLIGATION</div>
+      <h2 class="popup-title">Schedule Your <span>Free Inspection</span></h2>
+      <p class="popup-sub">A certified technician will contact you within 2 hours.</p>
+      <form class="popup-form" id="leadForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="fullname" placeholder="John Smith" required></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="(480) 000-0000" required></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+        <div class="form-group"><label>Service Needed</label>
+          <select name="service"><option value="">Select a service...</option><option>Termite Inspection</option><option>Rodent Control</option><option>Cockroach Treatment</option><option>Scorpion Control</option><option>General Inspection</option></select>
+        </div>
+        <div class="form-group"><label>Message (Optional)</label><textarea name="message" placeholder="Describe what you are seeing..."></textarea></div>
+        <div class="consent-row">
+          <input type="checkbox" id="fconsent" name="consent" required>
+          <label for="fconsent">I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-conditions.html" target="_blank">Terms &amp; Conditions</a>. *</label>
+        </div>
+        <button type="submit" class="btn-primary">Schedule My Free Inspection &rarr;</button>
+      </form>
+    </div>
+    <div class="form-success" id="formSuccess"><span class="success-icon">&#x2705;</span><h3>Inspection Requested!</h3><p>A certified GridGuard technician will call you within 2 hours.</p></div>
+  </div>
+</div>
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-inner">
+    <p class="cookie-text">We use cookies to enhance your experience. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions"><button class="btn-ca" id="cookieAccept">Accept</button><button class="btn-cd" id="cookieDecline">Decline</button></div>
+  </div>
+</div>
+
+<script src="data/blogs-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var slug = params.get('slug');
+  var container = document.getElementById('postContainer');
+  var blog = slug ? findBlogBySlug(slug) : null;
+
+  if (!blog) {
+    container.innerHTML = '<div class="not-found"><h2>Post Not Found</h2><p>The article you\'re looking for doesn\'t exist or has been moved.</p><a href="blog.html" class="btn-primary">Back to Blog</a></div>';
+    return;
+  }
+
+  // Update meta
+  document.getElementById('pageTitle').textContent = blog.title + ' — GridGuard Pest Control';
+  document.getElementById('pageDesc').setAttribute('content', blog.excerpt);
+
+  // Related posts
+  var allBlogs = getAllBlogs();
+  var related = allBlogs.filter(function(b){ return b.slug !== blog.slug; }).slice(0,3);
+  var relatedHTML = '';
+  for(var i=0;i<related.length;i++){
+    var r=related[i];
+    relatedHTML += '<a href="blog-post.html?slug='+r.slug+'" class="related-post">' +
+      '<img src="'+r.image+'" alt="'+r.imageAlt+'" loading="lazy">' +
+      '<div><div class="related-post-title">'+r.title+'</div><span class="related-post-date">'+r.date+'</span></div>' +
+    '</a>';
+  }
+
+  var html =
+    '<section class="post-hero">' +
+      '<div class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><a href="blog.html">Blog</a><span>&rsaquo;</span><span>'+blog.title+'</span></div>' +
+      '<span class="cat-badge" style="background:'+blog.categoryColor+'22;color:'+blog.categoryColor+';border:1px solid '+blog.categoryColor+'44;margin-bottom:20px;display:inline-block">'+blog.category+'</span>' +
+      '<h1 class="post-title">'+blog.title+'</h1>' +
+      '<div class="post-meta">' +
+        '<span class="meta-item">&#x1F4C5; '+blog.date+'</span>' +
+        '<span class="meta-item">&#x1F464; '+blog.author+'</span>' +
+        '<span class="meta-item">&#x1F4BC; '+blog.authorRole+'</span>' +
+        '<span class="meta-item">&#x23F1; '+blog.readTime+'</span>' +
+      '</div>' +
+    '</section>' +
+
+    '<div class="post-cover">' +
+      '<img src="'+blog.image+'" alt="'+blog.imageAlt+'" loading="lazy">' +
+    '</div>' +
+
+    '<div class="post-layout">' +
+      '<article class="post-body">' +
+        blog.content +
+        '<div class="post-author card">' +
+          '<div class="author-avatar">'+blog.author.charAt(0)+'</div>' +
+          '<div>' +
+            '<span class="author-name">'+blog.author+'</span>' +
+            '<span class="author-role">'+blog.authorRole+' &mdash; GridGuard Pest Control</span>' +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+
+      '<aside class="post-sidebar">' +
+        '<div class="sidebar-widget card sidebar-cta">' +
+          '<h4>Free Inspection</h4>' +
+          '<p>Seeing signs of pest activity? Book a free property inspection today — same-day appointments available across the Phoenix metro.</p>' +
+          '<button class="btn-primary" data-popup>Schedule Now &rarr;</button>' +
+          '<a href="tel:7062010750" class="btn-ghost" style="width:100%;justify-content:center">(706) 201-0750</a>' +
+        '</div>' +
+        (related.length ? '<div class="sidebar-widget card"><h4>Related Articles</h4>'+relatedHTML+'</div>' : '') +
+        '<div class="sidebar-widget card sidebar-contact">' +
+          '<h4>Contact Us</h4>' +
+          '<a href="tel:7062010750" class="sidebar-contact"><span class="sc-icon">&#x1F4DE;</span>(706) 201-0750</a>' +
+          '<a href="mailto:info@gridguard.site" class="sidebar-contact"><span class="sc-icon">&#x2709;</span>info@gridguardpestcontrol.site</a>' +
+          '<a href="contact.html" class="sidebar-contact"><span class="sc-icon">&#x1F4AC;</span>Send a Message</a>' +
+        '</div>' +
+      '</aside>' +
+    '</div>';
+
+  container.innerHTML = html;
+
+  // Re-bind popup triggers for dynamically added buttons
+  container.querySelectorAll('[data-popup]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openPopup(); });
+  });
+})();
+</script>
+</body>
+</html>
